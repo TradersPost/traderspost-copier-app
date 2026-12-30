@@ -51,6 +51,9 @@ It works on a phone too:
 Accounts drift apart in real life: a limit order fills in one and not in the other, or a broker says no. The page shows what an account holds beside
 what it should, and never corrects that without you.
 
+Not every broker tells of every change. At Alpaca, a stop loss that waits beside a take profit can be moved without a word to TradersPost, so the copies
+keep theirs. Check them when you move a stop loss there.
+
 ## What keeps it safe
 
 It is in `Copier` of [`@traderspost/orders`](https://github.com/TradersPost/traderspost-app-kit/tree/main/packages/orders), where the tests of it are
