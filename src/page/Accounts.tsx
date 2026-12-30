@@ -1,12 +1,20 @@
 import { type AccountBook, keyOfPosition } from '@traderspost/accounts'
 import {
     amountIn,
+    heldText,
     orderText,
     profitIn,
     wayOf,
 } from '@traderspost/accounts/text'
 import type { Copier, CopyTarget, Difference } from '@traderspost/orders'
-import { AccountMenu, BrokerLogo, Pending } from '@traderspost/react'
+import {
+    AccountMenu,
+    BrokerLogo,
+    Button,
+    NumberField,
+    Pending,
+    SelectField,
+} from '@traderspost/react'
 import type { ReactNode } from 'react'
 import { numberIn } from '../copy/setup.ts'
 import {
@@ -14,7 +22,6 @@ import {
     sourceStanding,
     targetStanding,
 } from '../copy/standing.ts'
-import { heldText } from '../text.ts'
 import { goToSignIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
 import styles from './Accounts.module.css'
@@ -80,14 +87,13 @@ export function Accounts({
                         }
                         size={<span className={styles.source}>Source</span>}
                         actions={
-                            <button
-                                type="button"
-                                className={styles.flatten}
+                            <Button
+                                className={styles.flatten ?? ''}
                                 disabled={copier.isFlatteningSource}
                                 onClick={() => workspace.askFlattenSource()}
                             >
                                 Flatten
-                            </button>
+                            </Button>
                         }
                     />
                     {targets.map(target => (
@@ -143,9 +149,8 @@ function Target({
             }
             more={
                 target.whyNot === 'not-allowed' && (
-                    <button
-                        type="button"
-                        className="tp-link"
+                    <Button
+                        look="link"
                         onClick={() =>
                             goToSignIn(account.mode === 'live').catch(
                                 console.error,
@@ -153,47 +158,43 @@ function Target({
                         }
                     >
                         Allow it
-                    </button>
+                    </Button>
                 )
             }
             actions={
                 <>
                     {standing.isToSee ? (
-                        <button type="button" onClick={() => target.resume()}>
+                        <Button onClick={() => target.resume()}>
                             {isPaused || target.isUnclear
                                 ? 'I looked, go on'
                                 : 'Dismiss'}
-                        </button>
+                        </Button>
                     ) : isPaused && !isFlattening ? (
-                        <button type="button" onClick={() => target.resume()}>
-                            Resume
-                        </button>
+                        <Button onClick={() => target.resume()}>Resume</Button>
                     ) : (
-                        <button
-                            type="button"
+                        <Button
                             disabled={isFlattening}
                             onClick={() => target.pause()}
                         >
                             Pause
-                        </button>
+                        </Button>
                     )}
-                    <button
-                        type="button"
-                        className={styles.flatten}
+                    <Button
+                        className={styles.flatten ?? ''}
                         disabled={isFlattening || !account.canTrade}
                         onClick={() => workspace.askFlatten(target)}
                     >
                         Flatten
-                    </button>
+                    </Button>
                     {!copier.isOn && (
-                        <button
-                            type="button"
-                            className={styles.remove}
+                        <Button
+                            look="link"
+                            className={styles.remove ?? ''}
                             aria-label={`Do not copy to ${account.label}`}
                             onClick={() => workspace.remove(account)}
                         >
                             Remove
-                        </button>
+                        </Button>
                     )}
                 </>
             }
@@ -332,8 +333,7 @@ function Holds({
                                 {' '}
                                 should be {heldText(one.should).toLowerCase()}
                                 {target.isOutOfStep && (
-                                    <button
-                                        type="button"
+                                    <Button
                                         disabled={!target.canMatch(one)}
                                         onClick={() => target.match(one)}
                                     >
@@ -342,7 +342,7 @@ function Holds({
                                             {' '}
                                             {one.symbol}
                                         </span>
-                                    </button>
+                                    </Button>
                                 )}
                             </span>
                         )}
@@ -352,13 +352,12 @@ function Holds({
                     <li key={order.id} className={styles.order}>
                         {orderText(order)}
                         {onCancel !== undefined && (
-                            <button
-                                type="button"
+                            <Button
                                 aria-label={`Cancel: ${orderText(order)}`}
                                 onClick={() => onCancel(order)}
                             >
                                 ×
-                            </button>
+                            </Button>
                         )}
                     </li>
                 ))}
@@ -393,47 +392,38 @@ function SizeFields({
     return (
         <fieldset className={styles.fields}>
             <legend className="tp-hint">Size of {label}</legend>
-            <label>
-                Multiplier
-                <input
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={ratio}
-                    aria-invalid={numberIn(ratio) === 0}
-                    onChange={({ target: { value } }) =>
-                        workspace.size(target, { ratio: value.trim() })
-                    }
-                />
-            </label>
-            <label>
-                Largest position
-                <input
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="0"
-                    value={max}
-                    aria-invalid={numberIn(max) === 0}
-                    onChange={({ target: { value } }) =>
-                        workspace.size(target, { max: value.trim() })
-                    }
-                />
-            </label>
-            <label className={styles.how}>
-                <span className="tp-hint">What is copied</span>
-                <select
+            <NumberField
+                label="Multiplier"
+                value={ratio}
+                aria-invalid={numberIn(ratio) === 0}
+                onChange={({ target: { value } }) =>
+                    workspace.size(target, { ratio: value.trim() })
+                }
+            />
+            <NumberField
+                label="Largest position"
+                placeholder="0"
+                value={max}
+                aria-invalid={numberIn(max) === 0}
+                onChange={({ target: { value } }) =>
+                    workspace.size(target, { max: value.trim() })
+                }
+            />
+            <div className={styles.how}>
+                <SelectField
+                    label={<span className="tp-hint">What is copied</span>}
                     value={how}
+                    options={[
+                        ['orders', 'Copy orders'],
+                        ['fills', 'Copy on fill'],
+                    ]}
                     onChange={({ target: { value } }) =>
                         workspace.size(target, {
                             how: value === 'fills' ? 'fills' : 'orders',
                         })
                     }
-                >
-                    <option value="orders">Copy orders</option>
-                    <option value="fills">Copy on fill</option>
-                </select>
-            </label>
+                />
+            </div>
         </fieldset>
     )
 }

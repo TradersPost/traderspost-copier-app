@@ -1,70 +1,16 @@
-.form {
-    display: grid;
-    gap: 12px;
-}
 .symbol {
     display: flex;
     gap: 14px;
     align-items: center;
-    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
 }
 .symbol output {
     margin-left: auto;
     font-size: 20px;
     font-weight: 700;
 }
-.sides {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 10px;
-    background: var(--tp-raised);
-}
-.sides label {
-    padding: 8px;
-    border-radius: 7px;
-    text-align: center;
-    font-weight: 650;
-    cursor: pointer;
-}
-.sides label:has(:checked) {
-    color: #fff;
-    background: var(--tp-buy);
-}
-.sides [data-side="sell"]:has(:checked) {
-    background: var(--tp-sell);
-}
-.sides label:has(:focus-visible) {
-    outline: 2px solid var(--tp-accent);
-}
-.sides input {
-    position: absolute;
-    opacity: 0;
-}
-.fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-.fields label {
-    display: grid;
-    gap: 4px;
-    color: var(--tp-muted);
-    font-size: 13px;
-}
-.fields :is(input, select) {
-    width: 100%;
-    font-size: 15px;
-}
-.form > button {
-    min-height: 44px;
-}
-.why {
+.notice {
     margin: 0;
     color: var(--tp-muted);
     font-size: 13px;
-}
-.why:empty {
-    display: none;
 }
