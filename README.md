@@ -2,7 +2,9 @@
 
 **Trade in one of your accounts, and have the same done in your others.** Each gets a size of its own, at any broker
 [TradersPost](https://traderspost.io) supports, and one page shows how all of them stand. Built with React and the
-[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit), and made to be forked: start your own app from it.
+[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
+
+**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
 [![CI](https://github.com/TradersPost/traderspost-copier-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-copier-demo/actions/workflows/ci.yml)
 
@@ -13,6 +15,28 @@
 
 > **Only between your own accounts.** All of them come from your one TradersPost login. Do not use it to trade for somebody else, or to follow
 > somebody else: TradersPost does not allow that.
+
+## Build your own app from it
+
+**This repository is a starting point for you and an AI coding agent,** such as [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex) or [Cursor](https://cursor.com). You say what
+your app should do, and the agent changes the code. The parts that are hard to get right are here already: the sign-in, live positions and orders of every account, and copying that never sends an order twice.
+
+1. **Get the code** and run it with invented accounts, as [below](#try-it-in-a-minute).
+2. **Open the folder in your agent** and tell it what you want to make:
+
+    ```text
+    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    a copier for my own futures accounts that pauses an account once it lost $200 on the day.
+
+    Ask me what you need to know, and show me a short plan before you change anything.
+    Try it out with the invented accounts of `npm run demo`, never with a live account.
+    When it works, run `npm run check` and `npm run test:e2e`, and show me how it looks.
+    ```
+
+3. **Look at it, and ask for the next change.** There are more ideas under [Make it yours](#make-it-yours).
+
+[AGENTS.md](AGENTS.md) is written for the agent: where things are, how to test a change, and what must never break, such as sending an order twice.
+Most agents read it by themselves. Before you trade real money with what you made, have the code that sends orders reviewed, and try it with a paper account.
 
 ## Try it in a minute
 
@@ -124,7 +148,7 @@ copier.flattenAll()
 
 ## Make it yours
 
-Fork it, run `npm run demo`, and change it. [AGENTS.md](AGENTS.md) tells AI coding tools how the app works and what must not break. Some ideas:
+Some ideas to ask your agent for:
 
 - "Pause an account when it lost $200 today."
 - "Only copy futures."
