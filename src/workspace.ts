@@ -5,15 +5,19 @@ import {
     type Account,
     type AccountBook,
     Capabilities,
+    FillWatch,
     idOf,
     type LiveStream,
     Notice,
     openAccounts,
     Portfolio,
     SharedQuotes,
+    Signals,
     Store,
 } from '@traderspost/accounts'
+import { fillSignal } from '@traderspost/accounts/text'
 import { Copier, type CopyEvent, type CopyTarget } from '@traderspost/orders'
+import { copyText } from '@traderspost/orders/text'
 import type { Scope } from '@traderspost/sdk'
 import { Question } from './copy/question.ts'
 import { Setup, type Size } from './copy/setup.ts'
@@ -37,12 +41,15 @@ export class Workspace extends Store {
     readonly setup: Setup
     readonly question = new Question()
     readonly notice = new Notice()
+    /** Tells what the person should notice at once: a fill in the copied account, and a copy that did not get through. */
+    readonly signals = new Signals()
     /** Null for a customer without an account. Another one takes its place when other accounts are chosen. */
     copier: Copier | null = null
     desk: Desk | null = null
     /** What was done in the other accounts, the newest first. */
     events: (CopyEvent & { id: number })[] = []
     #told = 0
+    #fills: FillWatch | null = null
     #capabilities = new Capabilities(traderspost, () => this.changed())
     #quotes: SharedQuotes
 
@@ -139,6 +146,13 @@ export class Workspace extends Store {
                         : [{ book, settings: this.setup.settingsOf(id) }]
                 }),
                 onEvent: event => {
+                    if (event.kind === 'refused' || event.kind === 'unclear') {
+                        this.signals.tell({
+                            kind: 'alert',
+                            title: `Not copied to ${event.account.label}`,
+                            text: copyText(event),
+                        })
+                    }
                     this.events = [
                         { ...event, id: ++this.#told },
                         ...this.events,
@@ -150,6 +164,15 @@ export class Workspace extends Store {
         }
         if (this.desk?.book !== from) {
             this.desk?.close()
+            this.#fills?.close()
+            this.#fills =
+                from === undefined
+                    ? null
+                    : new FillWatch(from, (order, quantity, account) =>
+                          this.signals.tell(
+                              fillSignal(order, quantity, account),
+                          ),
+                      )
             this.desk =
                 from === undefined
                     ? null

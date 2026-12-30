@@ -1,7 +1,13 @@
-import { TopBar, useStore } from '@traderspost/react'
+import {
+    SettingsButton,
+    SignalToasts,
+    TopBar,
+    useStore,
+} from '@traderspost/react'
 import { FlattenDialog, ReviewDialog } from '@traderspost/react/orders'
 import { useEffect } from 'react'
 import type { Question } from '../copy/question.ts'
+import { theme } from '../theme.ts'
 import { signIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
 import { Accounts } from './Accounts.tsx'
@@ -27,6 +33,9 @@ export function CopierPage({ workspace }: { workspace: Workspace }) {
         <>
             <TopBar
                 onSignOut={() => signIn.end()}
+                end={
+                    <SettingsButton theme={theme} signals={workspace.signals} />
+                }
                 status={
                     books.length === 0
                         ? 'No accounts'
@@ -57,6 +66,7 @@ export function CopierPage({ workspace }: { workspace: Workspace }) {
                     <ReviewDialog confirmation={desk.trader.confirmation} />
                 </main>
             )}
+            <SignalToasts signals={workspace.signals} />
         </>
     )
 }

@@ -1,7 +1,13 @@
-// Which account is copied, to which others, and in what size. Kept in this browser. That copying was on is never kept: the person turns it on
+// Which account is copied, to which others, and in what size. Kept in this browser, or where `setStorage` says. That copying was on is never kept: the person turns it on
 // each time.
 
-import { type Account, idOf, Store } from '@traderspost/accounts'
+import {
+    type Account,
+    idOf,
+    readStored,
+    Store,
+    writeStored,
+} from '@traderspost/accounts'
 import type { CopySettings } from '@traderspost/orders'
 
 /** What is typed for one account, as text. */
@@ -88,33 +94,30 @@ export class Setup extends Store {
 
     #keep(change: Partial<Kept>): void {
         this.#kept = { ...this.#kept, ...change }
-        localStorage.setItem(KEY, JSON.stringify(this.#kept))
+        writeStored(KEY, this.#kept)
         this.changed()
     }
 }
 
 /** What is kept can be of an older version, or changed by hand. */
 function readKept(): Partial<Kept> {
-    try {
-        const kept: unknown = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-        if (!isRecord(kept)) {
-            return {}
-        }
-        const { source, targets, sizes } = kept
-
-        return {
-            source: typeof source === 'string' ? source : '',
-            targets: Array.isArray(targets)
-                ? targets.filter(one => typeof one === 'string')
-                : [],
-            sizes: Object.fromEntries(
-                Object.entries(isRecord(sizes) ? sizes : {}).map(
-                    ([id, size]) => [id, sizeIn(size)],
-                ),
-            ),
-        }
-    } catch {
+    const kept = readStored(KEY)
+    if (!isRecord(kept)) {
         return {}
+    }
+    const { source, targets, sizes } = kept
+
+    return {
+        source: typeof source === 'string' ? source : '',
+        targets: Array.isArray(targets)
+            ? targets.filter(one => typeof one === 'string')
+            : [],
+        sizes: Object.fromEntries(
+            Object.entries(isRecord(sizes) ? sizes : {}).map(([id, size]) => [
+                id,
+                sizeIn(size),
+            ]),
+        ),
     }
 }
 

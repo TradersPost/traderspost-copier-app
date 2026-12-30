@@ -2,6 +2,8 @@
 
 import { startApp } from '@traderspost/react'
 import { CopierPage } from './page/CopierPage.tsx'
+// The theme is there before anything is drawn.
+import './theme.ts'
 import { signIn } from './traderspost/sign-in.ts'
 import { SignIn } from './welcome/SignIn.tsx'
 import { openWorkspace } from './workspace.ts'

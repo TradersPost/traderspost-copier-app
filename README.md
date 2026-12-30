@@ -57,6 +57,8 @@ Then try this:
 2. Choose **Turn on copying**. Search for `MNQ` in the order form, and buy 2 with a stop loss.
 3. **Pause** one account and buy again. It falls out of step: choose **Resume**, then **Match**.
 4. Choose **Flatten all**.
+5. Open the settings for the light theme, and for a sound or a voice when an order fills in the account you copy from. A copy that a broker refused is
+   told there too.
 
 It works on a phone too:
 
@@ -64,7 +66,7 @@ It works on a phone too:
 
 ## What is copied
 
-|                                     |                                                                                                             |
+| What                                | How it is copied                                                                                            |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Copy orders**                     | An order is copied when it is placed, with its stop loss and take profit, and so are its changes and cancel |
 | **Copy on fill**                    | Nothing is sent until the order fills. Then the account gets a market order                                 |
@@ -146,13 +148,45 @@ copier.flattenAll()
 - **The App Kit is not on npm yet.** Its packages are installed from its GitHub release, which `.npmrc` allows.
 - **There is no server.** The tokens are in the `sessionStorage` of the open tab and gone when it closes. [SECURITY.md](SECURITY.md) has more.
 
+## Keep it on your server
+
+The app remembers the accounts and sizes of the copier, the theme and the sounds in the browser. To have that on every device of a person, keep it on your server. It is one call,
+as the first thing in `open` of [`main.tsx`](src/main.tsx), when the person is signed in and before the page is drawn:
+
+```ts
+import { openServerStorage, setStorage } from '@traderspost/accounts'
+
+setStorage(
+    await openServerStorage({
+        // Everything of this person: { 'traderspost-theme': 'light', ... }
+        load: () => fetch('/api/kept').then(answer => answer.json()),
+        save: async (key, value) => {
+            const answer = await fetch(`/api/kept/${encodeURIComponent(key)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(value),
+                keepalive: true,
+            })
+            if (!answer.ok) {
+                throw new Error(`Not saved: ${answer.status}`)
+            }
+        },
+    }),
+)
+```
+
+Nothing else in the app changes: the accounts and sizes go there, and what you add with `readStored` and `writeStored` goes there too. Your server needs a sign-in of its own and one
+table with the person, the key and the value. More is in the
+[App Kit](https://github.com/TradersPost/traderspost-app-kit/tree/main/packages/accounts#keep-it-on-your-server). The tokens of TradersPost stay in the tab, and that
+copying was on is never kept.
+
 ## Make it yours
 
 Some ideas to ask your agent for:
 
 - "Pause an account when it lost $200 today."
 - "Only copy futures."
-- "Play a sound when an account is out of step."
+- "Tell me when an account is out of step."
 - "Show what each account paid more or less than the source."
 
 To put it online, run `npm run build` and serve `dist/` over `https` at the root of a domain. Give it your own logo and name: the TradersPost logo
