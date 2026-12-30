@@ -7,13 +7,14 @@ For AI coding tools and for people. It sends real orders by itself while it is o
 One page with all accounts of a person. What they do in one of them, the source, is done in the others too, each in a size of its own. TypeScript,
 React and Vite, with no server of its own. It is made with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit):
 
-| Package                 | What it does here                                                    |
-| ----------------------- | -------------------------------------------------------------------- |
-| `@traderspost/orders`   | `Copier` sends every copy, and `Trader` the orders of the form       |
-| `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording   |
-| `@traderspost/react`    | The menu of accounts, the symbol search, broker logos and `useStore` |
-| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal             |
-| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                      |
+| Package                 | What it does here                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `@traderspost/orders`   | `Copier` sends every copy, and `Trader` the orders of the form                                                                        |
+| `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording                                                                    |
+| `@traderspost/react`    | The sign-in page, the top bar, totals, the menu of accounts, the symbol search, dialogs, the question before an order, and `useStore` |
+| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                                                              |
+| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                                                                       |
+| `@traderspost/vite`     | The security policy, the license texts and the port of the build                                                                      |
 
 A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
 
@@ -52,7 +53,7 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 | `src/order/`       | What is behind the order form of the source                                |
 | `src/page/`        | The page: totals, switch, accounts, order form, activity, dialogs          |
 | `src/traderspost/` | The sign-in and the client of the API                                      |
-| `src/welcome/`     | The sign-in page                                                           |
+| `src/welcome/`     | The words of the sign-in page                                              |
 | `mock/`            | Runs the app on invented accounts. Not part of the build                   |
 | `test/`, `e2e/`    | Unit tests (Vitest) and browser tests (Playwright)                         |
 

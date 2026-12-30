@@ -1,9 +1,7 @@
 import type { AccountBook } from '@traderspost/accounts'
-import { plural, positionText } from '@traderspost/accounts/text'
-import { BrokerLogo, useStore } from '@traderspost/react'
+import { listOf, plural, positionText } from '@traderspost/accounts/text'
+import { BrokerLogo, Dialog, useStore } from '@traderspost/react'
 import type { Question } from '../copy/question.ts'
-import { listOf } from '../text.ts'
-import { Dialog } from '../ui/Dialog.tsx'
 import styles from './FlattenDialog.module.css'
 
 /** The accounts that would be closed, with what is in them. */
@@ -28,7 +26,7 @@ export function FlattenDialog({ question }: { question: Question }) {
                         </li>
                     ))}
                 </ul>
-                <div className="actions">
+                <div className="tp-actions">
                     <button
                         type="button"
                         onClick={() => question.answer(false)}
@@ -37,7 +35,7 @@ export function FlattenDialog({ question }: { question: Question }) {
                     </button>
                     <button
                         type="button"
-                        className="danger"
+                        className="tp-danger"
                         onClick={() => question.answer(true)}
                     >
                         {asked.action}

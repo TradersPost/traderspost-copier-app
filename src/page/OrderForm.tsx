@@ -1,3 +1,4 @@
+import type { Notice } from '@traderspost/accounts'
 import { priceOrNone, TYPE_NAMES } from '@traderspost/accounts/text'
 import type { OrderFields } from '@traderspost/orders'
 import { warningText, whyText } from '@traderspost/orders/text'
@@ -5,7 +6,6 @@ import { SymbolPicker, useStore } from '@traderspost/react'
 import { numberIn } from '../copy/setup.ts'
 import type { Desk } from '../order/desk.ts'
 import { symbols } from '../traderspost/client.ts'
-import type { Notice } from '../ui/notice.ts'
 import styles from './OrderForm.module.css'
 
 const SIDES = [
@@ -71,7 +71,7 @@ export function OrderForm({ desk, notice }: { desk: Desk; notice: Notice }) {
                     </output>
                 </div>
                 <fieldset className={styles.sides} disabled={!isReady}>
-                    <legend className="hint">Side</legend>
+                    <legend className="tp-hint">Side</legend>
                     {SIDES.map(([side, name]) => (
                         <label key={side} data-side={side}>
                             <input
@@ -115,7 +115,7 @@ export function OrderForm({ desk, notice }: { desk: Desk; notice: Notice }) {
                 </div>
                 <button
                     type="submit"
-                    className={fields.side === 'sell' ? 'danger' : 'main'}
+                    className={fields.side === 'sell' ? 'tp-danger' : 'tp-main'}
                     disabled={!isReady || !isWhole}
                 >
                     Review order

@@ -49,7 +49,7 @@ export function Switch({
                 ) : (
                     <button
                         type="button"
-                        className={isLive ? 'danger' : 'main'}
+                        className={isLive ? 'tp-danger' : 'tp-main'}
                         disabled={whyNot !== null || ready === 0}
                         onClick={() => copier.start()}
                     >

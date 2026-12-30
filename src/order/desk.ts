@@ -5,6 +5,7 @@ import {
     type Capabilities,
     type Instrument,
     keyOfPosition,
+    type Notice,
     priceIn,
     type Quoting,
     Store,
@@ -12,7 +13,6 @@ import {
 import { Ticket, Trader } from '@traderspost/orders'
 import { sentText } from '@traderspost/orders/text'
 import { symbols, traderspost } from '../traderspost/client.ts'
-import type { Notice } from '../ui/notice.ts'
 
 export class Desk extends Store {
     readonly book: AccountBook

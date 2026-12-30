@@ -7,6 +7,7 @@ import {
     Capabilities,
     idOf,
     type LiveStream,
+    Notice,
     openAccounts,
     Portfolio,
     SharedQuotes,
@@ -18,7 +19,6 @@ import { Question } from './copy/question.ts'
 import { Setup, type Size } from './copy/setup.ts'
 import { Desk } from './order/desk.ts'
 import { traderspost } from './traderspost/client.ts'
-import { Notice } from './ui/notice.ts'
 
 /** How much of what was done is shown. */
 const KEPT = 100
