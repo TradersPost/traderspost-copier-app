@@ -1,0 +1,44 @@
+.switch {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--raised);
+}
+.switch[data-on] {
+    border-color: var(--up);
+    box-shadow: 0 0 0 1px var(--up);
+}
+.switch[data-live] {
+    border-color: var(--down);
+    box-shadow: 0 0 0 1px var(--down);
+}
+.switch p {
+    min-height: 60px;
+    margin: 0;
+    color: #c3ced8;
+}
+.switch strong {
+    color: var(--text);
+}
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+.buttons button {
+    flex: 1;
+    min-height: 44px;
+}
+.buttons button + button {
+    flex: none;
+}
+.switch .flatten {
+    border-color: var(--down);
+    font-weight: 700;
+}
+.switch .why {
+    min-height: 0;
+    color: var(--muted);
+    font-size: 13px;
+}

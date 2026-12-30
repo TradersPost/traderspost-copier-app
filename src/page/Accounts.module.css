@@ -1,0 +1,263 @@
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.from {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    color: var(--muted);
+}
+.from fieldset {
+    min-width: 0;
+}
+.from fieldset:disabled {
+    opacity: 0.6;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.table :is(th, td) {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: left;
+    vertical-align: top;
+}
+.table thead th {
+    padding-block: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.table [data-number] {
+    text-align: right;
+    white-space: nowrap;
+}
+.table td[data-number] {
+    font-size: 15px;
+    font-weight: 650;
+}
+.table tbody th {
+    width: 290px;
+}
+.account {
+    display: flex;
+    gap: 12px;
+}
+.table tbody tr:first-child {
+    background: #111a22;
+}
+.table tbody tr:first-child > * {
+    border-bottom: 2px solid #3a5468;
+}
+.table p {
+    margin: 0;
+}
+.logo.logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+.standing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+.standing > span::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+.standing[data-kind="good"] > span::before {
+    background: var(--up);
+}
+.standing[data-kind="wait"] > span {
+    color: var(--wait);
+}
+.standing[data-kind="wait"] > span::before {
+    background: var(--wait);
+}
+.standing[data-kind="bad"] > span {
+    color: #ff7a86;
+}
+.standing[data-kind="bad"] > span::before {
+    background: var(--down);
+}
+.real {
+    font-style: normal;
+}
+.table .why {
+    margin-top: 4px;
+    color: #c3ced8;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.holds {
+    min-width: 230px;
+}
+.holds ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.holds li + li {
+    margin-top: 4px;
+}
+.held {
+    font-weight: 700;
+}
+.none,
+.order {
+    color: var(--muted);
+}
+.order {
+    font-size: 13px;
+}
+.should {
+    color: var(--wait);
+}
+.holds li button {
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 6px;
+}
+.should button {
+    border-color: var(--wait);
+    font-weight: 650;
+}
+.source {
+    display: block;
+    color: var(--muted);
+}
+.table td.size {
+    width: 210px;
+}
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    min-width: 190px;
+}
+.fields label {
+    display: grid;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.fields :is(input, select) {
+    width: 100%;
+    padding-block: 5px;
+    font-size: 14px;
+}
+.fields [aria-invalid="true"] {
+    border-color: var(--wait);
+}
+.fields .how {
+    grid-column: 1 / -1;
+}
+.actions > div {
+    display: grid;
+    gap: 6px;
+    justify-items: stretch;
+    min-width: 112px;
+}
+.table .flatten {
+    border-color: #8f2f3a;
+}
+.table .remove {
+    border-color: transparent;
+    background: none;
+    color: var(--muted);
+}
+.others {
+    margin-top: 20px;
+}
+.others h3 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+.others ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.others button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.others strong {
+    color: var(--accent);
+}
+/* Each account is a card, with the names of the columns in it. */
+@media (max-width: 1100px) {
+    .table,
+    .table tbody {
+        display: block;
+    }
+    .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 12px;
+        padding: 16px 12px;
+        border-bottom: 1px solid var(--line);
+    }
+    .table tbody tr:is(:first-child, :nth-child(n)) > :is(th, td) {
+        width: auto;
+        padding: 0;
+        border: 0;
+        text-align: left;
+    }
+    .table tbody tr > :is(th, .holds, .size, .actions) {
+        grid-column: 1 / -1;
+    }
+    .table tbody tr:first-child > .size {
+        display: none;
+    }
+    .table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 400;
+    }
+    .actions > div {
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+    }
+    .actions button {
+        min-height: 40px;
+    }
+    .others button {
+        width: 100%;
+    }
+}

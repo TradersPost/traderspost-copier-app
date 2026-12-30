@@ -1,0 +1,34 @@
+.header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    min-height: 58px;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--line);
+}
+.status {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+.status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+.status[data-kind="live"]::before {
+    background: var(--up);
+}
+.status[data-kind="wait"]::before {
+    background: var(--wait);
+}
+@media (max-width: 760px) {
+    .header {
+        padding: 10px 16px;
+    }
+}
