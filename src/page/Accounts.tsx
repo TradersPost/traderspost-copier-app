@@ -1,5 +1,10 @@
 import { type AccountBook, keyOfPosition } from '@traderspost/accounts'
-import { orderText, wayOf } from '@traderspost/accounts/text'
+import {
+    amountIn,
+    orderText,
+    profitIn,
+    wayOf,
+} from '@traderspost/accounts/text'
 import type { Copier, CopyTarget, Difference } from '@traderspost/orders'
 import { AccountMenu, BrokerLogo, Pending } from '@traderspost/react'
 import type { ReactNode } from 'react'
@@ -9,7 +14,7 @@ import {
     sourceStanding,
     targetStanding,
 } from '../copy/standing.ts'
-import { amountIn, heldText, profitIn } from '../text.ts'
+import { heldText } from '../text.ts'
 import { goToSignIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
 import styles from './Accounts.module.css'
@@ -32,7 +37,7 @@ export function Accounts({
                 <div className={styles.from}>
                     <span>Copy from</span>
                     <fieldset disabled={isOn}>
-                        <legend className="hint">
+                        <legend className="tp-hint">
                             The account that is copied
                         </legend>
                         <AccountMenu
@@ -59,7 +64,7 @@ export function Accounts({
                         </th>
                         <th scope="col">Size</th>
                         <th scope="col">
-                            <span className="hint">Actions</span>
+                            <span className="tp-hint">Actions</span>
                         </th>
                     </tr>
                 </thead>
@@ -140,7 +145,7 @@ function Target({
                 target.whyNot === 'not-allowed' && (
                     <button
                         type="button"
-                        className="link"
+                        className="tp-link"
                         onClick={() =>
                             goToSignIn(account.mode === 'live').catch(
                                 console.error,
@@ -333,7 +338,7 @@ function Holds({
                                         onClick={() => target.match(one)}
                                     >
                                         Match
-                                        <span className="hint">
+                                        <span className="tp-hint">
                                             {' '}
                                             {one.symbol}
                                         </span>
@@ -387,7 +392,7 @@ function SizeFields({
 
     return (
         <fieldset className={styles.fields}>
-            <legend className="hint">Size of {label}</legend>
+            <legend className="tp-hint">Size of {label}</legend>
             <label>
                 Multiplier
                 <input
@@ -416,7 +421,7 @@ function SizeFields({
                 />
             </label>
             <label className={styles.how}>
-                <span className="hint">What is copied</span>
+                <span className="tp-hint">What is copied</span>
                 <select
                     value={how}
                     onChange={({ target: { value } }) =>

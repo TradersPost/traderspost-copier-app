@@ -2,17 +2,17 @@
     display: grid;
     gap: 14px;
     padding: 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--tp-line);
     border-radius: 14px;
-    background: var(--raised);
+    background: var(--tp-raised);
 }
 .switch[data-on] {
-    border-color: var(--up);
-    box-shadow: 0 0 0 1px var(--up);
+    border-color: var(--tp-up);
+    box-shadow: 0 0 0 1px var(--tp-up);
 }
 .switch[data-live] {
-    border-color: var(--down);
-    box-shadow: 0 0 0 1px var(--down);
+    border-color: var(--tp-down);
+    box-shadow: 0 0 0 1px var(--tp-down);
 }
 .switch p {
     min-height: 60px;
@@ -20,7 +20,7 @@
     color: #c3ced8;
 }
 .switch strong {
-    color: var(--text);
+    color: var(--tp-text);
 }
 .buttons {
     display: flex;
@@ -34,11 +34,11 @@
     flex: none;
 }
 .switch .flatten {
-    border-color: var(--down);
+    border-color: var(--tp-down);
     font-weight: 700;
 }
 .switch .why {
     min-height: 0;
-    color: var(--muted);
+    color: var(--tp-muted);
     font-size: 13px;
 }

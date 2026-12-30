@@ -17,21 +17,6 @@
     gap: 40px;
     align-items: start;
 }
-.waiting {
-    display: grid;
-    gap: 12px;
-    place-content: center;
-    justify-items: center;
-    min-height: 70dvh;
-    padding: 24px;
-    text-align: center;
-    color: var(--muted);
-}
-.waiting h1 {
-    margin: 0;
-    color: var(--text);
-    font-size: 24px;
-}
 @media (max-width: 960px) {
     .page {
         gap: 24px;

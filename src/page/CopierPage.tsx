@@ -1,13 +1,13 @@
-import { useStore } from '@traderspost/react'
+import { TopBar, useStore } from '@traderspost/react'
+import { ReviewDialog } from '@traderspost/react/orders'
 import { useEffect } from 'react'
+import { signIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
 import { Accounts } from './Accounts.tsx'
 import { Activity } from './Activity.tsx'
 import styles from './CopierPage.module.css'
 import { FlattenDialog } from './FlattenDialog.tsx'
-import { Header } from './Header.tsx'
 import { OrderForm } from './OrderForm.tsx'
-import { ReviewDialog } from './ReviewDialog.tsx'
 import { Switch } from './Switch.tsx'
 import { Totals } from './Totals.tsx'
 
@@ -25,7 +25,8 @@ export function CopierPage({ workspace }: { workspace: Workspace }) {
 
     return (
         <>
-            <Header
+            <TopBar
+                onSignOut={() => signIn.end()}
                 status={
                     books.length === 0
                         ? 'No accounts'
@@ -75,31 +76,8 @@ function useStaying(isOn: boolean): void {
 }
 
 const NoAccounts = () => (
-    <main className={styles.waiting}>
+    <main className="tp-waiting">
         <h1>There is no account to copy yet</h1>
         <p>Connect at least two broker accounts to TradersPost, then reload.</p>
     </main>
-)
-
-/** The page before the accounts are read, or with why they could not be. */
-export const WaitingPage = ({ why }: { why?: string }) => (
-    <>
-        <Header
-            status={why === undefined ? 'Connecting' : 'No data'}
-            kind={why === undefined ? 'wait' : ''}
-        />
-        <main className={styles.waiting}>
-            {why === undefined ? (
-                <p aria-busy>Reading your accounts</p>
-            ) : (
-                <>
-                    <h1>Your accounts could not be loaded</h1>
-                    <p>{why}</p>
-                    <button type="button" onClick={() => location.reload()}>
-                        Try again
-                    </button>
-                </>
-            )}
-        </main>
-    </>
 )
