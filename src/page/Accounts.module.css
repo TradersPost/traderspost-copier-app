@@ -186,30 +186,16 @@
     background: none;
     color: var(--muted);
 }
-.others {
-    margin-top: 20px;
-}
-.others h3 {
-    margin: 0 0 10px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-}
-.others ul {
+.add {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.others button {
-    display: flex;
-    gap: 10px;
+    gap: 10px 16px;
     align-items: center;
+    margin-top: 16px;
 }
-.others strong {
-    color: var(--accent);
+.add p {
+    margin: 0;
+    color: var(--muted);
 }
 /* Each account is a card, with the names of the columns in it. */
 @media (max-width: 1100px) {
@@ -256,8 +242,5 @@
     }
     .actions button {
         min-height: 40px;
-    }
-    .others button {
-        width: 100%;
     }
 }
