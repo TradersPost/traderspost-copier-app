@@ -37,7 +37,8 @@ async function open(page: Page, { isLive = false } = {}): Promise<void> {
 }
 
 async function add(page: Page, name: string, ratio: string, max: string) {
-    await button(page, new RegExp(`${name}.*Add`)).click()
+    await page.getByRole('combobox', { name: 'Add account' }).click()
+    await page.getByRole('option', { name }).click()
     await row(page, name).getByLabel('Multiplier').fill(ratio)
     await row(page, name).getByLabel('Largest position').fill(max)
 }

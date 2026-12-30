@@ -31,6 +31,8 @@ export async function openWorkspace(scopes: Scope[]): Promise<Workspace> {
 }
 
 export class Workspace extends Store {
+    readonly accounts: Account[]
+    /** The accounts of the copier, as they are chosen. The others are not read: each costs the person's rate limit. */
     readonly portfolio: Portfolio
     readonly setup: Setup
     readonly question = new Question()
@@ -47,17 +49,18 @@ export class Workspace extends Store {
     constructor(stream: LiveStream, accounts: Account[]) {
         super()
         this.#quotes = new SharedQuotes(stream)
-        this.portfolio = new Portfolio(traderspost, stream, accounts)
+        this.accounts = accounts.filter(({ id }) => id !== undefined)
+        this.portfolio = new Portfolio(traderspost, stream, [])
         this.portfolio.onChange(() => this.changed())
         this.setup = new Setup(accounts)
         this.#build()
     }
 
     /** The accounts that are neither copied nor copied to. */
-    get others(): AccountBook[] {
+    get others(): Account[] {
         const { source, targets } = this.setup
 
-        return this.portfolio.books.filter(({ account }) => {
+        return this.accounts.filter(account => {
             const id = idOf(account)
 
             return id !== source && !targets.includes(id)
@@ -115,8 +118,11 @@ export class Workspace extends Store {
 
     #build(): void {
         const { source, targets } = this.setup
-        const bookOf = (id: string) =>
-            this.portfolio.books.find(({ account }) => account.id === id)
+        const bookOf = (id: string) => {
+            const account = this.accounts.find(one => one.id === id)
+
+            return account && this.portfolio.add(account)
+        }
         const from = bookOf(source)
         this.copier?.close()
         this.copier = null

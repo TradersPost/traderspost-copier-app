@@ -36,9 +36,7 @@ export function Accounts({
                             The account that is copied
                         </legend>
                         <AccountMenu
-                            accounts={workspace.portfolio.books.map(
-                                ({ account }) => account,
-                            )}
+                            accounts={workspace.accounts}
                             chosen={source.account}
                             onChoose={account => workspace.copyFrom(account)}
                         />
@@ -98,32 +96,16 @@ export function Accounts({
                 </tbody>
             </table>
             {others.length > 0 && !isOn && (
-                <div className={styles.others}>
-                    <h3>
-                        {targets.length === 0
-                            ? 'Choose the accounts to copy to'
-                            : 'Not copied to'}
-                    </h3>
-                    <ul>
-                        {others.map(({ account }) => (
-                            <li key={account.key}>
-                                <button
-                                    type="button"
-                                    onClick={() => workspace.add(account)}
-                                >
-                                    <BrokerLogo name={account.broker} />
-                                    <span>{account.label}</span>
-                                    <strong>
-                                        Add
-                                        <span className="hint">
-                                            {' '}
-                                            this account
-                                        </span>
-                                    </strong>
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
+                <div className={styles.add}>
+                    <AccountMenu
+                        name="Add account"
+                        accounts={others}
+                        chosen={null}
+                        onChoose={account => workspace.add(account)}
+                    />
+                    {targets.length === 0 && (
+                        <p>Choose the accounts to copy to.</p>
+                    )}
                 </div>
             )}
         </section>
