@@ -53,10 +53,10 @@
     gap: 12px;
 }
 .table tbody tr:first-child {
-    background: #111a22;
+    background: color-mix(in srgb, var(--tp-raised) 60%, var(--tp-page));
 }
 .table tbody tr:first-child > * {
-    border-bottom: 2px solid #3a5468;
+    border-bottom: 2px solid var(--tp-edge);
 }
 .table p {
     margin: 0;
@@ -88,13 +88,13 @@
     background: var(--tp-up);
 }
 .standing[data-kind="wait"] > span {
-    color: var(--tp-wait);
+    color: var(--tp-wait-text, var(--tp-wait));
 }
 .standing[data-kind="wait"] > span::before {
     background: var(--tp-wait);
 }
 .standing[data-kind="bad"] > span {
-    color: #ff7a86;
+    color: var(--tp-down);
 }
 .standing[data-kind="bad"] > span::before {
     background: var(--tp-down);
@@ -104,7 +104,7 @@
 }
 .table .why {
     margin-top: 4px;
-    color: #c3ced8;
+    color: var(--tp-soft, #c3ced8);
     font-size: 13px;
     overflow-wrap: anywhere;
 }
@@ -130,7 +130,7 @@
     font-size: 13px;
 }
 .should {
-    color: var(--tp-wait);
+    color: var(--tp-wait-text, var(--tp-wait));
 }
 .holds li button {
     margin-left: 8px;
@@ -175,7 +175,7 @@
     min-width: 112px;
 }
 .table .flatten {
-    border-color: #8f2f3a;
+    border-color: color-mix(in srgb, var(--tp-down) 55%, var(--tp-line));
 }
 .table .remove {
     padding: 6px;

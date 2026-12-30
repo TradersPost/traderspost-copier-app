@@ -195,6 +195,15 @@ test('copying is off after a reload, and the accounts and sizes are kept', async
     await expect(target.getByLabel('Largest position')).toHaveValue('7')
 })
 
+test('the light theme is there again after a reload', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('radio', { name: 'Light' }).check({ force: true })
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})
+
 test('real money has to be allowed, and is marked', async ({ page }) => {
     await open(page)
     await add(page, 'Index futures', '1', '1')

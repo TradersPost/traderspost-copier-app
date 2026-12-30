@@ -17,7 +17,7 @@
 .switch p {
     min-height: 60px;
     margin: 0;
-    color: #c3ced8;
+    color: var(--tp-soft, #c3ced8);
 }
 .switch strong {
     color: var(--tp-text);

@@ -23,10 +23,10 @@
     font-weight: 600;
 }
 .activity [data-kind="bad"] span {
-    color: #ff7a86;
+    color: var(--tp-down);
 }
 .activity [data-kind="left"] span {
-    color: var(--tp-wait);
+    color: var(--tp-wait-text, var(--tp-wait));
 }
 @media (max-width: 760px) {
     .activity li {
