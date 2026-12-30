@@ -1,0 +1,44 @@
+.page {
+    display: grid;
+    gap: 28px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+}
+.top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 28px;
+    align-items: start;
+}
+.below {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+.waiting {
+    display: grid;
+    gap: 12px;
+    place-content: center;
+    justify-items: center;
+    min-height: 70dvh;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+}
+.waiting h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: 24px;
+}
+@media (max-width: 960px) {
+    .page {
+        gap: 24px;
+        padding: 20px 16px 40px;
+    }
+    .top,
+    .below {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

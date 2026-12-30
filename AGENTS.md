@@ -1,0 +1,76 @@
+# Rules for working on this app
+
+For AI coding tools and for people. It sends real orders by itself while it is on, so a mistake costs money. Read "Never break these" first.
+
+## What it is
+
+One page with all accounts of a person. What they do in one of them, the source, is done in the others too, each in a size of its own. TypeScript,
+React and Vite, with no server of its own. It is made with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit):
+
+| Package                 | What it does here                                                    |
+| ----------------------- | -------------------------------------------------------------------- |
+| `@traderspost/orders`   | `Copier` sends every copy, and `Trader` the orders of the form       |
+| `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording   |
+| `@traderspost/react`    | The menu of accounts, the symbol search, broker logos and `useStore` |
+| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal             |
+| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                      |
+
+A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
+
+## Commands
+
+|                    |                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `npm run demo`     | Runs it with invented accounts, at http://127.0.0.1:8904. **Use this while you work** |
+| `npm run dev`      | Runs it against TradersPost, with the accounts of whoever signs in                    |
+| `npm run check`    | Lint, types, unit tests and build. Has to pass before a change is done                |
+| `npm run test:e2e` | The built app in a browser, against the mock                                          |
+| `npm run format`   | Formats the code                                                                      |
+
+## Never break these
+
+1. **Only between the accounts of the person who is signed in.** Never add a second token, another person's account, or a way to follow somebody.
+2. **Only `Copier` and `Trader` send an order.** Do not call `client.orders` or `client.positions` to change something.
+3. **Only the person turns it on,** with the button under the words that say what it means. Never call `start` by itself: not after a reload, and do not
+   keep that it was on.
+4. **Nothing is corrected by itself.** An account that is out of step says so, and `match` is called at a tap of the person.
+5. **An order is never sent again by itself.** No answer means the broker may have it. `Copier` opens nothing new there then: leave it so.
+6. **The largest position is entered by the person.** Do not fill one in for them.
+7. **Flatten is never held up,** asks once with what would be closed, and only says "flat" when the broker says so. Real money is marked, never summed
+   with paper, and allowed apart on the sign-in page.
+8. **A refresh token is used once.** `@traderspost/sign-in` takes care of it. Do not read or store the tokens yourself.
+9. **No secret in the code or in `.env`.** `VITE_` variables end up in the page. The app needs no client secret.
+10. **No script from another site,** and no wider `Content-Security-Policy` than needed: any script in the page can read the tokens.
+11. **No polling.** Positions, orders and prices are read once, then the stream tells of changes.
+
+## Where things are
+
+|                    |                                                                            |
+| ------------------ | -------------------------------------------------------------------------- |
+| `src/workspace.ts` | Everything behind the page: the stream, the accounts, the copier, the form |
+| `src/copy/`        | The accounts and sizes that are kept, and how an account stands in words   |
+| `src/order/`       | What is behind the order form of the source                                |
+| `src/page/`        | The page: totals, switch, accounts, order form, activity, dialogs          |
+| `src/traderspost/` | The sign-in and the client of the API                                      |
+| `src/welcome/`     | The sign-in page                                                           |
+| `mock/`            | Runs the app on invented accounts. Not part of the build                   |
+| `test/`, `e2e/`    | Unit tests (Vitest) and browser tests (Playwright)                         |
+
+## How the code is written
+
+- A `.ts` file knows nothing of React. What changes over time is a `Store` (of `@traderspost/accounts`), and a `.tsx` file draws it with `useStore`.
+- The styles of a component are in the `.module.css` beside it. `src/styles.css` has the colors and the plain elements.
+- Types are strict. No `any`, no `!`: check, or throw with a message that says what is wrong.
+- Do not write rules for one broker: ask `Capabilities` what it takes, so that the app works with the next one too.
+- A button that does nothing says why in words on the page. A phone has no tooltip.
+- A number that is not known is a dash, never a zero.
+- Profit is green and loss is red, always with its sign too.
+- A broker is shown with `BrokerLogo` and its name beside it. Its logo is a trademark of its owner: do not change it, and never say that a broker is a
+  partner.
+- A change of behavior comes with a test. For anything that trades, a browser test counts what was sent.
+
+## Where to look things up
+
+- The API: https://docs.traderspost.io
+- The App Kit: the `README.md` and `src/` of each package in `node_modules/@traderspost/`
+- The SDK: `node_modules/@traderspost/sdk/README.md` and its types
