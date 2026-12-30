@@ -1,5 +1,6 @@
 import type { Copier } from '@traderspost/orders'
 import { noStartText } from '@traderspost/orders/text'
+import { Button } from '@traderspost/react'
 import type { Workspace } from '../workspace.ts'
 import styles from './Switch.module.css'
 
@@ -43,29 +44,27 @@ export function Switch({
             </p>
             <div className={styles.buttons}>
                 {isOn ? (
-                    <button type="button" onClick={() => copier.stop()}>
+                    <Button onClick={() => copier.stop()}>
                         Turn off copying
-                    </button>
+                    </Button>
                 ) : (
-                    <button
-                        type="button"
-                        className={isLive ? 'tp-danger' : 'tp-main'}
+                    <Button
+                        look={isLive ? 'danger' : 'main'}
                         disabled={whyNot !== null || ready === 0}
                         onClick={() => copier.start()}
                     >
                         {isLive
                             ? 'Turn on copying with real money'
                             : 'Turn on copying'}
-                    </button>
+                    </Button>
                 )}
-                <button
-                    type="button"
-                    className={styles.flatten}
+                <Button
+                    className={styles.flatten ?? ''}
                     disabled={copier.isFlatteningSource}
                     onClick={() => workspace.askFlattenAll()}
                 >
                     Flatten all
-                </button>
+                </Button>
             </div>
             {!isOn && whyNot !== null && (
                 <p className={styles.why}>

@@ -154,15 +154,11 @@
     gap: 6px 8px;
     min-width: 190px;
 }
-.fields label {
-    display: grid;
-    gap: 3px;
-    color: var(--tp-muted);
+.fields {
     font-size: 12px;
     white-space: nowrap;
 }
 .fields :is(input, select) {
-    width: 100%;
     padding-block: 5px;
     font-size: 14px;
 }
@@ -182,8 +178,7 @@
     border-color: #8f2f3a;
 }
 .table .remove {
-    border-color: transparent;
-    background: none;
+    padding: 6px;
     color: var(--tp-muted);
 }
 .add {

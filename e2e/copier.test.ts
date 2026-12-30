@@ -59,7 +59,7 @@ async function order(
             ? page.getByLabel(name).selectOption(value)
             : page.getByLabel(name, { exact: true }).fill(value))
     }
-    await button(page, 'Review order').click()
+    await button(page, /^Review (buy|sell) order$/).click()
     await expect(dialog(page)).toContainText(`${side} ${fields.Quantity}`)
     await dialog(page).getByRole('button').last().click()
     await expect(dialog(page)).toBeHidden()

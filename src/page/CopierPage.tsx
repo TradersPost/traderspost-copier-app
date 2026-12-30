@@ -1,12 +1,12 @@
 import { TopBar, useStore } from '@traderspost/react'
-import { ReviewDialog } from '@traderspost/react/orders'
+import { FlattenDialog, ReviewDialog } from '@traderspost/react/orders'
 import { useEffect } from 'react'
+import type { Question } from '../copy/question.ts'
 import { signIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
 import { Accounts } from './Accounts.tsx'
 import { Activity } from './Activity.tsx'
 import styles from './CopierPage.module.css'
-import { FlattenDialog } from './FlattenDialog.tsx'
 import { OrderForm } from './OrderForm.tsx'
 import { Switch } from './Switch.tsx'
 import { Totals } from './Totals.tsx'
@@ -53,11 +53,29 @@ export function CopierPage({ workspace }: { workspace: Workspace }) {
                         />
                         <Activity workspace={workspace} />
                     </div>
-                    <FlattenDialog question={workspace.question} />
+                    <Flattening question={workspace.question} />
                     <ReviewDialog confirmation={desk.trader.confirmation} />
                 </main>
             )}
         </>
+    )
+}
+
+/** The one question before accounts are closed. */
+function Flattening({ question }: { question: Question }) {
+    useStore(question)
+    const { asked } = question
+
+    return (
+        asked !== null && (
+            <FlattenDialog
+                title={asked.title}
+                text={asked.text}
+                action={asked.action}
+                books={asked.books}
+                onAnswer={isYes => question.answer(isYes)}
+            />
+        )
     )
 }
 
