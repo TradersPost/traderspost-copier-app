@@ -17,21 +17,31 @@ const isLeft = ({ positions, orders, errors, isUnclear }: GotOut) =>
     positions.length + orders.length + errors.length > 0 || isUnclear
 
 /** An account that closes, or was closed. Null for one that did neither. */
-function outOf(isFlattening: boolean, left: GotOut | null): Standing | null {
+function outOf(
+    isFlattening: boolean,
+    left: GotOut | null,
+    { read, link, positions, working }: AccountBook,
+): Standing | null {
     if (isFlattening) {
         return { name: 'Flattening', why: '', kind: 'wait' }
     }
 
+    // A slow broker closes it after the wait was over.
+    const isFlatByNow =
+        read === 'ready' &&
+        link === 'live' &&
+        positions.size + working.length === 0
+
     return left === null
         ? null
-        : isLeft(left)
+        : isLeft(left) && (left.isUnclear || !isFlatByNow)
           ? { name: 'Not flat', why: gotOutText(left), kind: 'bad' }
           : null
 }
 
 export function sourceStanding(copier: Copier): Standing {
     const { source, isFlatteningSource, sourceGotOut, isOn } = copier
-    const out = outOf(isFlatteningSource, sourceGotOut)
+    const out = outOf(isFlatteningSource, sourceGotOut, source)
     if (out !== null) {
         return out
     }
@@ -78,7 +88,7 @@ export function targetStanding(
 ): Standing {
     const { account, book, isFlattening, gotOut, problem, isPaused, whyNot } =
         target
-    const out = outOf(isFlattening, gotOut)
+    const out = outOf(isFlattening, gotOut, book)
     if (out !== null) {
         return { ...out, isToSee: !isFlattening }
     }
