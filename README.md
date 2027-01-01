@@ -1,16 +1,16 @@
-# TradersPost copier demo
+# TradersPost Copier
 
 **Trade in one of your accounts, and have the same done in your others.** Each gets a size of its own, at any broker
 [TradersPost](https://traderspost.io) supports, and one page shows how all of them stand. Built with React and the
 [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
 
-**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
+**An official TradersPost app, made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
-[![CI](https://github.com/TradersPost/traderspost-copier-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-copier-demo/actions/workflows/ci.yml)
+[![CI](https://github.com/TradersPost/traderspost-copier-app/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-copier-app/actions/workflows/ci.yml)
 
 ![The accounts with their balances and profit, one of them out of step with a button to match it. All data is invented](docs/screenshot.png)
 
-> **A demo, not trading advice.** While copying is on, **orders are sent in your other accounts at once**, with real money too if you allow that.
+> **Not trading advice.** While copying is on, **orders are sent in your other accounts at once**, with real money too if you allow that.
 > Try it with paper accounts, read the code before you trust it with money, and use it at your own risk.
 
 > **Only between your own accounts.** All of them come from your one TradersPost login. Do not use it to trade for somebody else, or to follow
@@ -25,7 +25,7 @@ your app should do, and the agent changes the code. The parts that are hard to g
 2. **Open the folder in your agent** and tell it what you want to make:
 
     ```text
-    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    Read README.md and AGENTS.md first. I want to turn this app into my own:
     a copier for my own futures accounts that pauses an account once it lost $200 on the day.
 
     Ask me what you need to know, and show me a short plan before you change anything.
@@ -43,8 +43,8 @@ Most agents read it by themselves. Before you trade real money with what you mad
 You need [Node](https://nodejs.org) 24 or newer, and no account:
 
 ```bash
-git clone https://github.com/TradersPost/traderspost-copier-demo.git
-cd traderspost-copier-demo
+git clone https://github.com/TradersPost/traderspost-copier-app.git
+cd traderspost-copier-app
 npm ci
 npm run demo
 ```
@@ -199,9 +199,9 @@ and those of the brokers are trademarks of their owners, and only show what Trad
 | `npm run check`    | Lint, types, unit tests and build                                                  |
 | `npm run test:e2e` | The browser tests. The first time, run `npx playwright install chromium` before it |
 
-For a chart and a full order form, see the [chart demo](https://github.com/TradersPost/traderspost-chart-demo). For large buttons, see the
-[scalping demo](https://github.com/TradersPost/traderspost-scalping-demo). For all accounts on one page without trading, see the
-[portfolio demo](https://github.com/TradersPost/traderspost-portfolio-demo).
+For a chart and a full order form, see the [Chart app](https://github.com/TradersPost/traderspost-chart-app). For large buttons, see the
+[Scalping app](https://github.com/TradersPost/traderspost-scalping-app). For all accounts on one page without trading, see the
+[Portfolio app](https://github.com/TradersPost/traderspost-portfolio-app).
 
 ## Contributing
 

@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-copier-demo",
+    "name": "traderspost-copier-app",
     "description": "The same trades in several accounts of your own, in the browser",
     "client": {
         "language": "typescript",
