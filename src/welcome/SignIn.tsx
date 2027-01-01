@@ -12,7 +12,7 @@ export const SignIn = ({ reason }: { reason: NotSignedIn | null }) => (
         }
         lead="Trade in one of your broker accounts, and have the same done in the others, each in a size of its own."
         help="Copying is off until you turn it on, and only between your own accounts. This app never sees your password."
-        footer="A demo built with the TradersPost App Kit."
+        footer="An official TradersPost app, built with the App Kit."
         asksForLive
         reason={reason}
         onSignIn={goToSignIn}
