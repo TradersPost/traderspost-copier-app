@@ -139,7 +139,7 @@ copier.flattenAll()
 
 ## Good to know
 
-- **It was tried with invented accounts only,** not yet at a real broker. Start with paper accounts.
+- **It was tried with invented accounts, and with paper accounts at two brokers.** Start with paper accounts too.
 - **Prices differ.** Each account fills by itself, a moment later, at a price of its own.
 - **A size is cut to what can be traded.** Half of one contract is none.
 - **The multipliers and largest positions are kept in this browser.** That copying was on is not.
