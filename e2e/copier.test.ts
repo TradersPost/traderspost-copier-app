@@ -29,7 +29,11 @@ const dialog = (page: Page) => page.getByRole('dialog')
 async function open(page: Page, { isLive = false } = {}): Promise<void> {
     await page.goto('/')
     if (isLive) {
-        await page.getByLabel('Also allow trading with real money').check()
+        await page
+            .getByRole('checkbox', {
+                name: 'Also allow trading with real money',
+            })
+            .check()
     }
     await button(page, 'Sign in to TradersPost').click()
     await page.getByRole('link', { name: 'Allow' }).click()

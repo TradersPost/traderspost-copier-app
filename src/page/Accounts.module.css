@@ -11,13 +11,9 @@
     gap: 10px;
     align-items: center;
     min-width: 0;
-    color: var(--tp-muted);
 }
-.from fieldset {
-    min-width: 0;
-}
-.from fieldset:disabled {
-    opacity: 0.6;
+.from > span {
+    color: var(--muted-foreground);
 }
 .table {
     width: 100%;
@@ -26,14 +22,14 @@
 }
 .table :is(th, td) {
     padding: 16px 12px;
-    border-bottom: 1px solid var(--tp-line);
+    border-bottom: 1px solid var(--border);
     font-weight: 400;
     text-align: left;
     vertical-align: top;
 }
 .table thead th {
     padding-block: 8px;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 13px;
     white-space: nowrap;
 }
@@ -53,15 +49,15 @@
     gap: 12px;
 }
 .table tbody tr:first-child {
-    background: color-mix(in srgb, var(--tp-raised) 60%, var(--tp-page));
+    background: color-mix(in srgb, var(--card) 60%, var(--background));
 }
 .table tbody tr:first-child > * {
-    border-bottom: 2px solid var(--tp-edge);
+    border-bottom: 2px solid var(--edge);
 }
 .table p {
     margin: 0;
 }
-.logo.logo {
+.logo {
     width: 36px;
     height: 36px;
     border-radius: 9px;
@@ -72,7 +68,7 @@
     flex-wrap: wrap;
     gap: 4px 12px;
     align-items: center;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 13px;
 }
 .standing > span::before {
@@ -82,29 +78,29 @@
     height: 8px;
     margin-right: 7px;
     border-radius: 50%;
-    background: var(--tp-muted);
+    background: var(--muted-foreground);
 }
 .standing[data-kind="good"] > span::before {
-    background: var(--tp-up);
+    background: var(--up);
 }
 .standing[data-kind="wait"] > span {
-    color: var(--tp-wait-text, var(--tp-wait));
+    color: var(--wait-text);
 }
 .standing[data-kind="wait"] > span::before {
-    background: var(--tp-wait);
+    background: var(--wait);
 }
 .standing[data-kind="bad"] > span {
-    color: var(--tp-down);
+    color: var(--down);
 }
 .standing[data-kind="bad"] > span::before {
-    background: var(--tp-down);
+    background: var(--down);
 }
 .real {
     font-style: normal;
 }
 .table .why {
     margin-top: 4px;
-    color: var(--tp-soft, #c3ced8);
+    color: var(--soft);
     font-size: 13px;
     overflow-wrap: anywhere;
 }
@@ -124,26 +120,25 @@
 }
 .none,
 .order {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .order {
     font-size: 13px;
 }
 .should {
-    color: var(--tp-wait-text, var(--tp-wait));
+    color: var(--wait-text);
 }
 .holds li button {
     margin-left: 8px;
-    padding: 2px 9px;
-    border-radius: 6px;
+    color: var(--foreground);
 }
 .should button {
-    border-color: var(--tp-wait);
+    border-color: var(--wait);
     font-weight: 650;
 }
 .source {
     display: block;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .table td.size {
     width: 210px;
@@ -153,20 +148,16 @@
     grid-template-columns: 1fr 1fr;
     gap: 6px 8px;
     min-width: 190px;
+    /* A size that is still missing is no mistake. */
+    --destructive: var(--wait);
 }
-.fields {
+.fields label {
     font-size: 12px;
     white-space: nowrap;
 }
-.fields :is(input, select) {
-    padding-block: 5px;
-    font-size: 14px;
-}
-.fields [aria-invalid="true"] {
-    border-color: var(--tp-wait);
-}
-.fields .how {
+.how {
     grid-column: 1 / -1;
+    width: 100%;
 }
 .actions > div {
     display: grid;
@@ -175,11 +166,11 @@
     min-width: 112px;
 }
 .table .flatten {
-    border-color: color-mix(in srgb, var(--tp-down) 55%, var(--tp-line));
+    border-color: color-mix(in srgb, var(--down) 55%, var(--border));
 }
 .table .remove {
     padding: 6px;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .add {
     display: flex;
@@ -190,7 +181,7 @@
 }
 .add p {
     margin: 0;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 /* Each account is a card, with the names of the columns in it. */
 @media (max-width: 1100px) {
@@ -210,7 +201,7 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px 12px;
         padding: 16px 12px;
-        border-bottom: 1px solid var(--tp-line);
+        border-bottom: 1px solid var(--border);
     }
     .table tbody tr:is(:first-child, :nth-child(n)) > :is(th, td) {
         width: auto;
@@ -227,7 +218,7 @@
     .table td[data-label]::before {
         content: attr(data-label);
         display: block;
-        color: var(--tp-muted);
+        color: var(--muted-foreground);
         font-size: 12px;
         font-weight: 400;
     }
@@ -237,5 +228,12 @@
     }
     .actions button {
         min-height: 40px;
+    }
+}
+@media (max-width: 640px) {
+    /* As high as the fields beside it, and Safari zooms in on smaller text. */
+    .how select {
+        height: 36px;
+        font-size: 16px;
     }
 }

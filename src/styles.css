@@ -1,25 +1,29 @@
-/* The colors and plain elements are those of the App Kit: `--tp-accent` and the others can be set here. What belongs to one component is in the `.module.css` beside it. */
+/* The colors are those of the App Kit: `--primary` and the others can be set here. What belongs to one component is in the `.module.css` beside it. */
 @import "@fontsource-variable/inter";
-@import "@traderspost/react/theme.css";
+@import "@traderspost/ui/theme.css";
 @import "@traderspost/react/styles.css";
+
+/* Below the components, which have looks of their own. */
+@layer base {
+    h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+    fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}
 
 /* In line with the page under it. */
 .tp-bar {
     padding-inline: 24px;
 }
-.help {
-    margin: 8px 0 12px;
-    color: var(--tp-muted);
-}
 @media (max-width: 960px) {
     .tp-bar {
         padding-inline: 16px;
-    }
-}
-/* Words there is no room for. */
-@media (max-width: 640px) {
-    .wide {
-        display: none;
     }
 }
 /* Two lines, the second a long one. */

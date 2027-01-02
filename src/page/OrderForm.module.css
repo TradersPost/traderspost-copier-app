@@ -1,3 +1,7 @@
+.help {
+    margin: 8px 0 12px;
+    color: var(--muted-foreground);
+}
 .symbol {
     display: flex;
     gap: 14px;
@@ -11,6 +15,6 @@
 }
 .notice {
     margin: 0;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 13px;
 }

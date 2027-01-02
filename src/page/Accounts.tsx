@@ -13,8 +13,8 @@ import {
     Button,
     NumberField,
     Pending,
-    SelectField,
 } from '@traderspost/react'
+import { NativeSelect, NativeSelectOption } from '@traderspost/ui/native-select'
 import type { ReactNode } from 'react'
 import { numberIn } from '../copy/setup.ts'
 import {
@@ -43,10 +43,10 @@ export function Accounts({
                 <h2 id="accounts-title">Accounts</h2>
                 <div className={styles.from}>
                     <span>Copy from</span>
-                    <fieldset disabled={isOn}>
-                        <legend className="tp-hint">
-                            The account that is copied
-                        </legend>
+                    <fieldset
+                        disabled={isOn}
+                        aria-label="The account that is copied"
+                    >
                         <AccountMenu
                             accounts={workspace.accounts}
                             chosen={source.account}
@@ -70,9 +70,7 @@ export function Accounts({
                             Today&rsquo;s P&amp;L
                         </th>
                         <th scope="col">Size</th>
-                        <th scope="col">
-                            <span className="tp-hint">Actions</span>
-                        </th>
+                        <th scope="col" aria-label="Actions" />
                     </tr>
                 </thead>
                 <tbody>
@@ -334,14 +332,12 @@ function Holds({
                                 should be {heldText(one.should).toLowerCase()}
                                 {target.isOutOfStep && (
                                     <Button
+                                        size="small"
+                                        aria-label={`Match ${one.symbol}`}
                                         disabled={!target.canMatch(one)}
                                         onClick={() => target.match(one)}
                                     >
                                         Match
-                                        <span className="tp-hint">
-                                            {' '}
-                                            {one.symbol}
-                                        </span>
                                     </Button>
                                 )}
                             </span>
@@ -353,6 +349,7 @@ function Holds({
                         {orderText(order)}
                         {onCancel !== undefined && (
                             <Button
+                                size="small"
                                 aria-label={`Cancel: ${orderText(order)}`}
                                 onClick={() => onCancel(order)}
                             >
@@ -390,8 +387,7 @@ function SizeFields({
     }
 
     return (
-        <fieldset className={styles.fields}>
-            <legend className="tp-hint">Size of {label}</legend>
+        <fieldset className={styles.fields} aria-label={`Size of ${label}`}>
             <NumberField
                 label="Multiplier"
                 value={ratio}
@@ -409,21 +405,23 @@ function SizeFields({
                     workspace.size(target, { max: value.trim() })
                 }
             />
-            <div className={styles.how}>
-                <SelectField
-                    label={<span className="tp-hint">What is copied</span>}
-                    value={how}
-                    options={[
-                        ['orders', 'Copy orders'],
-                        ['fills', 'Copy on fill'],
-                    ]}
-                    onChange={({ target: { value } }) =>
-                        workspace.size(target, {
-                            how: value === 'fills' ? 'fills' : 'orders',
-                        })
-                    }
-                />
-            </div>
+            <NativeSelect
+                aria-label="What is copied"
+                className={styles.how}
+                value={how}
+                onChange={({ target: { value } }) =>
+                    workspace.size(target, {
+                        how: value === 'fills' ? 'fills' : 'orders',
+                    })
+                }
+            >
+                <NativeSelectOption value="orders">
+                    Copy orders
+                </NativeSelectOption>
+                <NativeSelectOption value="fills">
+                    Copy on fill
+                </NativeSelectOption>
+            </NativeSelect>
         </fieldset>
     )
 }
