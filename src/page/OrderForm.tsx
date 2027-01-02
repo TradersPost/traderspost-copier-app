@@ -16,7 +16,7 @@ export function OrderForm({ desk, notice }: { desk: Desk; notice: Notice }) {
     return (
         <section aria-labelledby="order-title">
             <h2 id="order-title">Trade in the account you copy from</h2>
-            <p className="help">
+            <p className={styles.help}>
                 Or place your orders anywhere else, as in the app of your
                 broker. They are copied too.
             </p>

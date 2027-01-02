@@ -4,7 +4,7 @@
     gap: 28px 72px;
 }
 .totals h2 {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 14px;
     font-weight: 600;
 }

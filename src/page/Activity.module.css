@@ -1,5 +1,5 @@
 .activity p {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .activity ol {
     max-height: 420px;
@@ -14,19 +14,19 @@
     grid-template-columns: max-content minmax(120px, 220px) minmax(0, 1fr);
     gap: 4px 18px;
     padding: 9px 0;
-    border-bottom: 1px solid var(--tp-line);
+    border-bottom: 1px solid var(--border);
 }
 .activity time {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .activity strong {
     font-weight: 600;
 }
 .activity [data-kind="bad"] span {
-    color: var(--tp-down);
+    color: var(--down);
 }
 .activity [data-kind="left"] span {
-    color: var(--tp-wait-text, var(--tp-wait));
+    color: var(--wait-text);
 }
 @media (max-width: 760px) {
     .activity li {

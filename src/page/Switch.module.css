@@ -1,26 +1,20 @@
+.card[data-on] {
+    box-shadow: 0 0 0 2px var(--up);
+}
+.card[data-live] {
+    box-shadow: 0 0 0 2px var(--down);
+}
 .switch {
     display: grid;
     gap: 14px;
-    padding: 16px;
-    border: 1px solid var(--tp-line);
-    border-radius: 14px;
-    background: var(--tp-raised);
-}
-.switch[data-on] {
-    border-color: var(--tp-up);
-    box-shadow: 0 0 0 1px var(--tp-up);
-}
-.switch[data-live] {
-    border-color: var(--tp-down);
-    box-shadow: 0 0 0 1px var(--tp-down);
 }
 .switch p {
     min-height: 60px;
     margin: 0;
-    color: var(--tp-soft, #c3ced8);
+    color: var(--soft);
 }
 .switch strong {
-    color: var(--tp-text);
+    color: var(--foreground);
 }
 .buttons {
     display: flex;
@@ -34,11 +28,11 @@
     flex: none;
 }
 .switch .flatten {
-    border-color: var(--tp-down);
+    border-color: var(--down);
     font-weight: 700;
 }
 .switch .why {
     min-height: 0;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 13px;
 }
