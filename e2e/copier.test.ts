@@ -129,6 +129,22 @@ test('nothing is copied before it is turned on, then each account gets its size 
     }
 })
 
+test('an account without a largest position says so while copying is on', async ({
+    page,
+}) => {
+    await open(page)
+    await add(page, 'Evaluation', '1', '3')
+    await add(page, 'New strategy', '1', '')
+    await button(page, 'Turn on copying').click()
+
+    await expect(row(page, 'Evaluation')).toContainText('× 1, at most 3')
+    await expect(row(page, 'New strategy')).toContainText(
+        '× 1, largest position not set',
+    )
+    await expect(row(page, 'New strategy')).not.toContainText('at most')
+    await flattenAll(page)
+})
+
 test('an order that waits is copied, and its cancel too', async ({ page }) => {
     await open(page)
     await add(page, 'Evaluation', '2', '9')

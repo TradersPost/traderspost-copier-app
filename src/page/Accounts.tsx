@@ -378,7 +378,10 @@ function SizeFields({
     if (isOn) {
         return (
             <p>
-                <strong>× {ratio}</strong>, at most {max}
+                <strong>× {ratio}</strong>,{' '}
+                {numberIn(max) === 0
+                    ? 'largest position not set'
+                    : `at most ${max}`}
                 <span className={styles.source}>
                     {how === 'orders' ? 'Copies orders' : 'Copies on fill'}
                 </span>
